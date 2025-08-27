@@ -23,10 +23,17 @@ dependencies = [
     "pydantic>=2.11.7",
 ]
 description = "TikTok Captcha Solver API (puzzle, whirl, 3d, end-to-end verification)"
+license = {text = "MIT"}
+maintainers = [{name = "Just Scrape", email = "just.scrape.dev@gmail.com"}]
 name = "tiktok-captcha"
 readme = "README.md"
 requires-python = ">=3.10"
-version = "0.1.0"
+version = "0.1.1"
+
+[project.urls]
+Documentation = "https://github.com/justscrapeme/tiktok-captcha-solver"
+Issues = "https://github.com/justscrapeme/tiktok-captcha-solver/issues"
+Source = "https://github.com/justscrapeme/tiktok-captcha-solver"
 
 [dependency-groups]
 dev = [
