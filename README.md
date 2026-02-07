@@ -5,7 +5,7 @@ Python client for TikTok Captcha Solving service.
 Allowed usage methods:
 
 - [RapidAPI](https://rapidapi.com/JustScrape/api/tiktok-captcha-solver12) - temporarily unavailable
-- [Private API](https://github.com/justscrapeme/tiktok-captcha-solver/blob/main/src/tiktok_captcha/schemas.py#L31) - reach out to us at [t.me/justscrape](https://t.me/justscrape) to get API URL and API key
+- [Private API](#usage-examples) - reach out to us at [t.me/justscrape](https://t.me/justscrape) to get API URL and API key
 
 **Solve any TikTok CAPTCHA in milliseconds — for pennies.**
 
