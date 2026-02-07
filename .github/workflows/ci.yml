@@ -38,5 +38,6 @@ jobs:
     - name: Run tests
       run: uv run pytest -s
       env:
-        RAPID_API_KEY: ${{ secrets.RAPID_API_KEY }}
+        PRIVATE_API_URL: ${{ secrets.PRIVATE_API_URL }}
+        PRIVATE_API_KEY: ${{ secrets.PRIVATE_API_KEY }}
         PROXY: ${{ secrets.PROXY }}
