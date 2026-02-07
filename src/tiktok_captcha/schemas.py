@@ -1,3 +1,5 @@
+from typing import Literal, Union
+
 from pydantic import BaseModel
 
 
@@ -15,3 +17,18 @@ class SameObjectSolution(BaseModel):
     y1: float
     x2: int
     y2: float
+
+
+class RapidAPIServiceLocation(BaseModel):
+    type: Literal["rapid_api"] = "rapid_api"
+    url: str = "https://tiktok-captcha-solver12.p.rapidapi.com/captcha/"
+    rapid_api_key: str
+
+
+class PrivateAPIServiceLocation(BaseModel):
+    type: Literal["private_api"] = "private_api"
+    url: str
+    api_key: str
+
+
+ServiceLocation = Union[RapidAPIServiceLocation | PrivateAPIServiceLocation]
