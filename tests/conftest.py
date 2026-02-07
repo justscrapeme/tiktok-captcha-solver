@@ -2,11 +2,16 @@ from typing import AsyncGenerator
 
 import pytest_asyncio
 
-from tiktok_captcha import TikTokCaptchaSolver
+from tiktok_captcha import PrivateAPIServiceLocation, TikTokCaptchaSolver
 
-from .settings import RAPID_API_KEY
+from .settings import PRIVATE_API_KEY, PRIVATE_API_URL
 
 
 @pytest_asyncio.fixture(scope="session")
 async def solver() -> AsyncGenerator[TikTokCaptchaSolver, None]:
-    yield TikTokCaptchaSolver(rapid_api_key=RAPID_API_KEY)
+    yield TikTokCaptchaSolver(
+        service_location=PrivateAPIServiceLocation(
+            url=PRIVATE_API_URL,
+            api_key=PRIVATE_API_KEY,
+        ),
+    )

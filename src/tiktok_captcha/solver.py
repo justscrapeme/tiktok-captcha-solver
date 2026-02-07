@@ -3,6 +3,7 @@ from base64 import b64encode
 from typing import Literal
 
 from aiohttp import ClientSession
+from typing_extensions import assert_never
 
 from .exceptions import (
     FailedToSolveCaptchaException,
@@ -12,22 +13,33 @@ from .exceptions import (
     ProxyTimeoutException,
     UnexpectedResponseException,
 )
-from .schemas import PuzzleSolution, SameObjectSolution, WhirlSolution
+from .schemas import PuzzleSolution, SameObjectSolution, ServiceLocation, WhirlSolution
 
 
 class TikTokCaptchaSolver:
-    def __init__(self, rapid_api_key: str) -> None:
-        self._rapid_api_key = rapid_api_key
+    def __init__(self, service_location: ServiceLocation) -> None:
+        self._service_location = service_location
 
     def _get_session(self) -> ClientSession:
-        return ClientSession(
-            base_url="https://tiktok-captcha-solver12.p.rapidapi.com/captcha/",
-            headers={
-                "x-rapidapi-key": self._rapid_api_key,
-                "x-rapidapi-host": "tiktok-captcha-solver12.p.rapidapi.com",
-                "Content-Type": "application/json",
-            },
-        )
+        if self._service_location.type == "rapid_api":
+            return ClientSession(
+                base_url=self._service_location.url,
+                headers={
+                    "x-rapidapi-key": self._service_location.rapid_api_key,
+                    "x-rapidapi-host": "tiktok-captcha-solver12.p.rapidapi.com",
+                    "Content-Type": "application/json",
+                },
+            )
+        elif self._service_location.type == "private_api":
+            return ClientSession(
+                base_url=self._service_location.url,
+                headers={
+                    "x-api-key": self._service_location.api_key,
+                    "Content-Type": "application/json",
+                },
+            )
+        else:
+            assert_never(self._service_location.type)
 
     async def solve_puzzle(
         self,

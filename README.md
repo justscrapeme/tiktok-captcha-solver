@@ -1,6 +1,11 @@
 # TikTok Captcha Solver
 
-Python client for [TikTok Captcha Solving RapidAPI service](https://rapidapi.com/JustScrape/api/tiktok-captcha-solver12).
+Python client for TikTok Captcha Solving service.
+
+Allowed usage methods:
+
+- [RapidAPI](https://rapidapi.com/JustScrape/api/tiktok-captcha-solver12) - temporarily unavailable
+- [Private API](https://github.com/justscrapeme/tiktok-captcha-solver/blob/main/src/tiktok_captcha/schemas.py#L31) - reach out to us at [t.me/justscrape](https://t.me/justscrape) to get API URL and API key
 
 **Solve any TikTok CAPTCHA in milliseconds — for pennies.**
 
@@ -76,9 +81,14 @@ pip install tiktok-captcha
 ### Instantiate the service
 
 ```python
-from tiktok_captcha import TikTokCaptchaSolver
+from tiktok_captcha import TikTokCaptchaSolver, PrivateAPIServiceLocation
 
-captcha_solver = TikTokCaptchaSolver(rapid_api_key="<your RapidAPI key>")
+captcha_solver = TikTokCaptchaSolver(
+    service_location=PrivateAPIServiceLocation(
+        url="<private API URL>",
+        api_key="<your private API key>"
+    )
+)
 ```
 
 ### Slide (puzzle)<a id="slide-example"></a>

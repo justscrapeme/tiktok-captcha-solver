@@ -28,7 +28,7 @@ maintainers = [{name = "Just Scrape", email = "just.scrape.dev@gmail.com"}]
 name = "tiktok-captcha"
 readme = "README.md"
 requires-python = ">=3.10"
-version = "0.1.1"
+version = "0.2.0"
 
 [project.urls]
 Documentation = "https://github.com/justscrapeme/tiktok-captcha-solver"
