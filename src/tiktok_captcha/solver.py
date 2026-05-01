@@ -13,7 +13,13 @@ from .exceptions import (
     ProxyTimeoutException,
     UnexpectedResponseException,
 )
-from .schemas import PuzzleSolution, SameObjectSolution, ServiceLocation, WhirlSolution
+from .schemas import (
+    HashcashSolution,
+    PuzzleSolution,
+    SameObjectSolution,
+    ServiceLocation,
+    WhirlSolution,
+)
 
 
 class TikTokCaptchaSolver:
@@ -158,10 +164,47 @@ class TikTokCaptchaSolver:
 
         raise UnexpectedResponseException(text)
 
+    async def solve_hashcash(
+        self,
+        prefix: str,
+        required_bits: int,
+        stamp: int,
+    ) -> HashcashSolution:
+        """Solve hashcash captcha.
+
+        Args:
+            prefix: hashcash question prefix returned by TikTok.
+            required_bits: number of leading bits that must match.
+            stamp: hashcash question stamp returned by TikTok.
+
+        Returns:
+            HashcashSolution: Solution to the hashcash captcha.
+        """
+
+        async with self._get_session() as session:
+            async with session.post(
+                "hashcash",
+                json={
+                    "prefix": prefix,
+                    "required_bits": required_bits,
+                    "stamp": stamp,
+                },
+            ) as response:
+                text = await response.text()
+                data = json.loads(text)
+
+        if data["status"] == "success":
+            return HashcashSolution.model_validate(data["data"])
+        elif data["status"] == "error":
+            if data["error_code"] == "failed_to_solve_captcha":
+                raise FailedToSolveCaptchaException(data["error_message"])
+
+        raise UnexpectedResponseException(text)
+
     async def verify(
         self,
         *,
-        subtype: Literal["slide", "whirl", "3d"],
+        subtype: Literal["slide", "whirl", "3d", "hashcash"],
         device_id: str,
         iid: str,
         verify_fp: str,

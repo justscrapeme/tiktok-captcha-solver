@@ -1,4 +1,5 @@
 from .schemas import (
+    HashcashSolution,
     PrivateAPIServiceLocation,
     PuzzleSolution,
     RapidAPIServiceLocation,
@@ -9,6 +10,7 @@ from .schemas import (
 from .solver import TikTokCaptchaSolver
 
 __all__ = [
+    "HashcashSolution",
     "PrivateAPIServiceLocation",
     "PuzzleSolution",
     "RapidAPIServiceLocation",

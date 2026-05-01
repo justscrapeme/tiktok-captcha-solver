@@ -19,6 +19,10 @@ class SameObjectSolution(BaseModel):
     y2: float
 
 
+class HashcashSolution(BaseModel):
+    answer: str
+
+
 class RapidAPIServiceLocation(BaseModel):
     type: Literal["rapid_api"] = "rapid_api"
     url: str = "https://tiktok-captcha-solver12.p.rapidapi.com/captcha/"

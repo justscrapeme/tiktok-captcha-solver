@@ -22,7 +22,8 @@ Allowed usage methods:
   6.1. [Slide (puzzle)](#slide-example)  
   6.2. [Whirl (rotate)](#whirl-example)  
   6.3. [3D (same object)](#3d-example)  
-  6.4. [End-to-end verification](#end-to-end-verification-example)
+  6.4. [Hashcash](#hashcash-example)  
+  6.5. [End-to-end verification](#end-to-end-verification-example)
 
 ## 🧑‍💻 What we do?<a id="what-we-do"></a>
 
@@ -31,6 +32,7 @@ Allowed usage methods:
 | Puzzle (slider)       | **99.7%** | **&lt; 8 ms** |
 | Whirl (rotate)        | **99.5%** | **&lt; 10 ms** |
 | 3D (same object)    | **99.7%** | **10 – 100 ms** |
+| Hashcash            | **100%** | **&lt; 50 ms** |
 | ⭐ **End-to-End Verification**   | **99.5+%** | **4 – 5 sec** |
 
 **10+ million CAPTCHAs solved every day.** Join the traffic you can trust.
@@ -121,6 +123,17 @@ solution = await captcha_solver.solve_3d(
     modified_img_width=348, # Width of the modified image in pixels
 )
 print(solution.x1, solution.y1, solution.x2, solution.y2)
+```
+
+### Hashcash<a id="hashcash-example"></a>
+
+```python
+solution = await captcha_solver.solve_hashcash(
+    prefix="1777662666", # hashcash question prefix returned by TikTok
+    required_bits=8, # number of leading bits that must match
+    stamp=3471963987, # hashcash question stamp returned by TikTok
+)
+print(solution.answer)
 ```
 
 ### End-to-end verification<a id="end-to-end-verification-example"></a>
